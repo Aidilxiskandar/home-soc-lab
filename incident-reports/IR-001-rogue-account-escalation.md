@@ -25,7 +25,7 @@ Wazuh raised a level-13 alert (rule 100114) when a newly created local account, 
 | (each step) | 5402 (3) | The `sudo` command line showing operator, TTY and working directory |
 | 01:21:57 | 5903 (3) | `userdel -r eviluser` (first cleanup) |
 | 01:24:49 | 5402 (3) | `userdel backdoor` **refused** — no delete event |
-| 01:30:09 | 5903 + 100130 ×4 | `userdel -f backdoor` — account, group and shadow entry removed |
+| 01:30:07–09 | 100130 ×4 (10), 5903 (3) | `userdel -f backdoor` — account, group and shadow entry removed |
 | 01:33–01:34 | 100131 ×2 each (12) | `sed -i.bak` on `/etc/passwd` and `/etc/shadow` (final check; content already clean) |
 
 ## Analysis

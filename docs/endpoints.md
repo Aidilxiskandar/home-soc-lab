@@ -346,7 +346,7 @@ Open <https://localhost> and work through this list. Take a screenshot of each f
 | 8 | No duplicates | Events for check 3 | – | One alert per failed login, not two (see 5.4) |
 | 9 | Mac agent sending | Events, `agent.name: mac-host` | – | Any events (rootcheck, SCA or logs) |
 
-When checks 1–8 pass (9 only if mac-host is installed), tick "Enrol agents" and "Confirm logs arrive" in the roadmap (coordinator updates the roadmap on `main`).
+When checks 1–8 pass (9 only if mac-host is installed), tick "Enrol agents" and "Confirm logs arrive" in the roadmap.
 
 ## Undo / reset
 

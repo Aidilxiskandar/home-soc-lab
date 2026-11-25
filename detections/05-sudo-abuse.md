@@ -38,7 +38,7 @@ Custom rules:
 | **100142** | **8** | child of 5402/5403/5407 where `command` starts with a shell or shell-escape binary: `bash`, `sh`, `dash`, `zsh`, `su`, `python*`, `perl`, `ruby`, `lua`, `vi`, `vim`, `nano`, `less`, `more`, `find`, `awk`, `env`, `tee`, `cp`, `dd` |
 | 100143 | 12 | **proposed, commented out:** successful sudo by anyone not in a CDB list of lab admins |
 
-100143 needs the admin account name in a CDB list (`etc/lists/soc-lab-admins` on the manager, plus a `<list>` line in `ossec.conf`). The name isn't written in this repo, so it's a manager-side step for the coordinator, if wanted.
+100143 needs the admin account name in a CDB list (`etc/lists/soc-lab-admins` on the manager, plus a `<list>` line in `ossec.conf`). The name isn't written in this repo, so it's a manager-side step, if wanted.
 
 ## Rule
 
@@ -135,4 +135,4 @@ sudo -l -U labuser
 - **`tee`, `cp`, `dd`** are on the list because they can overwrite root-owned files (GTFOBins "file write"). They're also common in admin one-liners (`echo … | sudo tee`). Drop them if 100142 gets noisy.
 - **Mistyped admin password**: 5401 (L5); three in a row is 5404 (L10). Rare enough to leave as is.
 - **100141 counts per `srcuser`**, not per TTY or source IP: a user hammering sudo from two sessions still adds up.
-- **Not covered:** sudo caching abuse (reusing someone's cached ticket from the same TTY: no extra log line), and `pkexec` / setuid binaries (different techniques: T1548.001 and polkit). auditd `execve` from `audit.log` could cover those in Phase 3.
+- **Not covered:** sudo caching abuse (reusing someone's cached ticket from the same TTY: no extra log line), and `pkexec` / setuid binaries (different techniques: T1548.001 and polkit). auditd `execve` from `audit.log` could cover those in a later phase.

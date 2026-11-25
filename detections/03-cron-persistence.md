@@ -1,7 +1,7 @@
 # 03: Cron persistence
 
 - **ATT&CK technique:** T1053.003 Scheduled Task/Job: Cron
-- **Rule type:** Built-in Wazuh rules 554, 550, 2832, 2833, 2834 / Custom rules 100120–100123
+- **Rule type:** Built-in Wazuh rules 554, 550, 553, 2832, 2833, 2834 / Custom rules 100120–100123
 - **Simulation:** [`../simulations/03-cron-persistence.md`](../simulations/03-cron-persistence.md)
 
 ## Logic

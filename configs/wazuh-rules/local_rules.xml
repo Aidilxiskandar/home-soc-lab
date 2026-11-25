@@ -2,7 +2,7 @@
   Home SOC Lab: custom Wazuh rules for the Phase 2 detections.
   Wazuh manager 4.14.9. Lab ID range: 100100-100199.
 
-  WHERE IT GOES (manager side, done by the coordinator/wazuh branch):
+  WHERE IT GOES (manager side):
     /var/ossec/etc/rules/local_rules.xml inside the wazuh.manager container.
     Check with wazuh-logtest, then restart the manager.
 

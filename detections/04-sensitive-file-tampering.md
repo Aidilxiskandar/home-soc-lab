@@ -96,7 +96,7 @@ Before the custom rules are loaded, use the built-in IDs and the path instead: `
 
 Expected for "append a line to `/etc/hosts` with `sudo tee -a`":
 - **100131** (L12): `syscheck.path: /etc/hosts`, `syscheck.event: modified`, `syscheck.mode: whodata`, `syscheck.audit.process.name: /usr/bin/tee`, `syscheck.audit.login_user.name: <admin>`, `syscheck.audit.effective_user.name: root`, `syscheck.changed_attributes` (size, mtime, hashes);
-- no `syscheck.diff` for `/etc/hosts` (only account/sudo/cron paths have `report_changes`). If the simulation needs the diff, add `/etc/hosts` to the `report_changes` line in agent.conf (endpoint branch).
+- no `syscheck.diff` for `/etc/hosts` (only account/sudo/cron paths have `report_changes`). If the simulation needs the diff, add `/etc/hosts` to the `report_changes` line in `configs/endpoint/agent.conf`.
 
 **Indexer:** same `curl` as in [01](01-ssh-brute-force.md#how-to-verify), with this rule list and `_source` adding `syscheck.path`, `syscheck.event`, `syscheck.audit.process.name`, `syscheck.audit.login_user.name`, `syscheck.sha256_after`.
 

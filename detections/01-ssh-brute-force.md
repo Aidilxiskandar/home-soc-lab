@@ -70,7 +70,7 @@ Slow test (real time, about 4 minutes): 10 × 5760 and **no 5763**, then **10010
 
 ### Live run, 2026-11-06
 
-Ten wrong passwords for `labuser` from the Mac (192.168.64.1), 03:42:17–03:42:55 UTC, about one every 4 s. Earlier single test failures had already come from the same IP at 03:34:43, 03:37:15, 03:39:15 and 03:42:09 (still inside the 15-minute window).
+Ten wrong passwords for `labuser` from the Mac (192.168.64.1), 03:42:19–03:42:55 UTC, about one every 4 s. Earlier single test failures had already come from the same IP at 03:34:43, 03:37:15, 03:39:15 and 03:42:09 (still inside the 15-minute window).
 
 | Fired | Count | Notes |
 |---|---|---|
@@ -105,7 +105,7 @@ Expected for a fast run (e.g. hydra with 4 tasks against `labuser`):
 - **5758** / **2502** at the end of each connection (MaxAuthTries 6: at most 6 × 5760 per sshd PID, which is also the `MaxAuthTries` check from the pre-checks);
 - if the right password is in the wordlist: **5715** then **100101** (or **40112** before the custom rules are loaded).
 
-**Indexer** (from `~/soc-wazuh/configs/wazuh`; the password is read from `.env` inside the subshell and never printed):
+**Indexer** (from `configs/wazuh` in this repo; the password is read from `.env` inside the subshell and never printed):
 
 ```bash
 # [Mac]
