@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Home SOC Lab">
+  <path d="M66 14 L108 28 V64 C108 92 90 110 66 118 C42 110 24 92 24 64 V28 Z" fill="#14213D"/>
+  <path d="M60 8 L102 22 V58 C102 86 84 104 60 112 C36 104 18 86 18 58 V22 Z" fill="#2F5BEA" stroke="#14213D" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="60" cy="60" r="30" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
+  <circle cx="60" cy="60" r="17" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.8"/>
+  <line x1="60" y1="60" x2="82" y2="40" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="60" cy="60" r="5" fill="#FFFFFF"/>
+  <circle cx="78" cy="72" r="7" fill="#C9343A" stroke="#14213D" stroke-width="3"/>
+</svg>

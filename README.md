@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="Home SOC Lab logo: a blue shield with radar rings catching a red threat blip" width="120"></p>
+
 # Home SOC Lab
 
 [![validate](https://github.com/Aidilxiskandar/home-soc-lab/actions/workflows/validate.yml/badge.svg)](https://github.com/Aidilxiskandar/home-soc-lab/actions/workflows/validate.yml)
