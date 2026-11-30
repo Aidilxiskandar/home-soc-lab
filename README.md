@@ -28,23 +28,7 @@ It also asks a practical question: **what should a small business (like a cafe) 
 
 ## Lab architecture
 
-```
-┌──────────────────────── MacBook (Apple Silicon, 16 GB) ─────────────────────────┐
-│                                                                                 │
-│   Docker Desktop                                 UTM virtual machine            │
-│   ┌──────────────────────────────┐              ┌──────────────────────────┐    │
-│   │ Wazuh 4.14.9 single-node     │  agent logs  │ soc-victim-01            │    │
-│   │  • Wazuh manager             │◄─────────────│ Ubuntu 24.04 (ARM)       │    │
-│   │  • Wazuh indexer             │              │  • Wazuh agent           │    │
-│   │  • Wazuh dashboard           │              │  • SSH (lab password)    │    │
-│   └──────────────────────────────┘              └──────────────────────────┘    │
-│                                                              ▲                  │
-│   Attacker: the Mac (SSH from 192.168.64.1) ─────────────────┤                  │
-│   and attack commands run on the VM via sudo ────────────────┘                  │
-│                                                                                 │
-│   (macOS host agent: optional, deferred)                                        │
-└─────────────────────────────────────────────────────────────────────────────────┘
-```
+![Lab architecture: on a MacBook, Wazuh 4.14.9 runs in Docker (manager, indexer, dashboard) and receives agent events from the Ubuntu 24.04 victim VM soc-victim-01 in UTM. The attacker is the Mac over SSH (192.168.64.1) plus on-VM steps via sudo. Output: 20 custom detections (13 fired live) and 3 incident reports.](assets/architecture.svg)
 
 Details and design decisions: [docs/architecture.md](docs/architecture.md) and [docs/adr/](docs/adr/).
 

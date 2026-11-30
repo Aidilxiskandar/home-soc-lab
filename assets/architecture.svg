@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="Home SOC Lab architecture: on a MacBook, Wazuh 4.14.9 runs in Docker (manager, indexer, dashboard) and receives agent events from the Ubuntu 24.04 victim VM soc-victim-01 in UTM. The attacker is the Mac over SSH plus on-VM steps via sudo. Output: 20 custom detections and 3 incident reports.">
+  <defs>
+    <marker id="nav" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#14213D"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C9343A"/></marker>
+  </defs>
+  <style>
+    .h{font:900 17px "Arial Black",Arial,sans-serif;fill:#14213D;letter-spacing:.02em}
+    .h2{font:900 15px "Arial Black",Arial,sans-serif;fill:#14213D;letter-spacing:.02em}
+    .lab{font:700 12px Menlo,Consolas,monospace;fill:#5A6478;letter-spacing:.08em}
+    .t{font:700 14px Menlo,Consolas,monospace;fill:#14213D}
+    .d{font:12.5px Menlo,Consolas,monospace;fill:#5A6478}
+    .r{font:700 12.5px Menlo,Consolas,monospace;fill:#A8370A}
+  </style>
+  <rect width="1200" height="660" fill="#F7F8FA"/>
+
+  <!-- MacBook frame -->
+  <rect x="34" y="34" width="1140" height="604" rx="18" fill="#14213D"/>
+  <rect x="28" y="28" width="1140" height="604" rx="18" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+  <text x="56" y="70" class="h">MACBOOK · APPLE SILICON · 16 GB</text>
+
+  <!-- Docker / Wazuh -->
+  <rect x="56" y="98" width="500" height="334" rx="14" fill="#EAF0FE" stroke="#14213D" stroke-width="2.5"/>
+  <text x="76" y="126" class="lab">DOCKER DESKTOP</text>
+  <rect x="82" y="148" width="456" height="266" rx="12" fill="#14213D"/>
+  <rect x="76" y="142" width="456" height="266" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+  <text x="96" y="174" class="h2">WAZUH 4.14.9 · SINGLE NODE</text>
+  <rect x="96" y="190" width="416" height="58" rx="10" fill="#F1F3F7" stroke="#14213D" stroke-width="2"/>
+  <text x="112" y="214" class="t">Wazuh manager</text>
+  <text x="112" y="235" class="d">applies 20 custom rules, raises alerts</text>
+  <rect x="96" y="260" width="416" height="58" rx="10" fill="#F1F3F7" stroke="#14213D" stroke-width="2"/>
+  <text x="112" y="284" class="t">Wazuh indexer</text>
+  <text x="112" y="305" class="d">stores and searches events</text>
+  <rect x="96" y="330" width="416" height="58" rx="10" fill="#F1F3F7" stroke="#14213D" stroke-width="2"/>
+  <text x="112" y="354" class="t">Wazuh dashboard</text>
+  <text x="112" y="375" class="d">analyst UI: alerts, search, triage</text>
+
+  <!-- UTM / victim VM -->
+  <rect x="700" y="98" width="440" height="334" rx="14" fill="#EAF0FE" stroke="#14213D" stroke-width="2.5"/>
+  <text x="720" y="126" class="lab">UTM VIRTUAL MACHINE</text>
+  <rect x="726" y="148" width="396" height="266" rx="12" fill="#14213D"/>
+  <rect x="720" y="142" width="396" height="266" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+  <text x="740" y="174" class="h2">SOC-VICTIM-01</text>
+  <text x="740" y="196" class="d">Ubuntu 24.04 ARM · 192.168.64.2</text>
+  <rect x="740" y="210" width="356" height="58" rx="10" fill="#F1F3F7" stroke="#14213D" stroke-width="2"/>
+  <text x="756" y="234" class="t">Wazuh agent</text>
+  <text x="756" y="255" class="d">journald logs + file integrity</text>
+  <rect x="740" y="280" width="356" height="58" rx="10" fill="#F1F3F7" stroke="#14213D" stroke-width="2"/>
+  <text x="756" y="304" class="t">Who-data FIM</text>
+  <text x="756" y="325" class="d">who changed accounts, sudo, cron</text>
+  <rect x="740" y="350" width="356" height="44" rx="10" fill="#F1F3F7" stroke="#14213D" stroke-width="2"/>
+  <text x="756" y="378" class="t">SSH service <tspan class="d">(lab target)</tspan></text>
+
+  <!-- agent events: VM -> manager -->
+  <path d="M740 239 H630 V219 H518" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#nav)"/>
+  <text x="566" y="208" class="d">agent events</text>
+
+  <!-- Attacker -->
+  <rect x="726" y="476" width="396" height="128" rx="12" fill="#14213D"/>
+  <rect x="720" y="470" width="396" height="128" rx="12" fill="#FDE9E1" stroke="#14213D" stroke-width="3"/>
+  <text x="740" y="500" class="h2" style="fill:#A8370A">ATTACKER</text>
+  <text x="740" y="526" class="t">SSH brute force from the Mac</text>
+  <text x="740" y="547" class="d">(192.168.64.1) + on-VM steps via sudo</text>
+  <text x="740" y="574" class="d">5 scenarios mapped to MITRE ATT&amp;CK</text>
+  <path d="M918 470 V444" fill="none" stroke="#C9343A" stroke-width="3.5" marker-end="url(#red)"/>
+  <text x="932" y="461" class="r">attacks</text>
+
+  <!-- Analyst output -->
+  <rect x="62" y="476" width="494" height="128" rx="12" fill="#14213D"/>
+  <rect x="56" y="470" width="494" height="128" rx="12" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+  <text x="76" y="500" class="h2" style="fill:#2F5BEA">ANALYST OUTPUT</text>
+  <text x="76" y="526" class="t">20 custom detections · 13 fired live</text>
+  <text x="76" y="547" class="d">3 SOC incident reports (IR-001 to IR-003)</text>
+  <text x="76" y="574" class="d">UTC timelines, triage queries, lessons</text>
+  <path d="M304 408 V458" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#nav)"/>
+  <text x="318" y="440" class="d">triage</text>
+
+  <text x="56" y="620" class="d">macOS host agent: optional, deferred</text>
+</svg>
